@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utah Ski Trip Planner</title>
+<style>
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	padding: 30px 16px;
+	background: #101d30;
+	color: #fff;
+	font-family: Arial, sans-serif;
+}
+main { max-width: 850px; margin: auto; }
+header { text-align: center; margin-bottom: 30px; }
+header p { color: #a9ddf5; letter-spacing: 2px; }
+h1 { font-size: 2.7rem; margin-bottom: 8px; }
+.panel {
+	padding: 25px;
+	margin-bottom: 20px;
+	background: #1b3048;
+	border: 1px solid #38516b;
+	border-radius: 12px;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: block; margin-bottom: 6px; font-weight: bold; }
+input, select {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #607b96;
+	border-radius: 6px;
+	background: #f5f8fb;
+	color: #10243a;
+	font-size: 1rem;
+}
+.field { margin-bottom: 15px; }
+[hidden] { display: none !important; }
+button, .back-link {
+	display: inline-block;
+	padding: 13px 20px;
+	border: 0;
+	border-radius: 6px;
+	background: #a9ddf5;
+	color: #10243a;
+	font-weight: bold;
+	cursor: pointer;
+	text-decoration: none;
+}
+.results { text-align: center; }
+.total { font-size: 2.8rem; font-weight: bold; color: #a9ddf5; }
+.small { color: #c6d4e2; font-size: .9rem; }
+#budgetStatus { font-weight: bold; }
+@media(max-width:600px) {
+	.grid { grid-template-columns: 1fr; }
+	h1 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+<main>
+	<header>
+		<p>THE MOUNTAIN REPORT</p>
+		<h1>Ski Trip Planner</h1>
+		<p>Build a trip budget for your next Utah ski day.</p>
+		<a class="back-link" href="scratch.html">← Back to The Mountain Report</a>
+	</header>
+
+	<section class="panel">
+		<h2>Your Trip</h2>
+		<div class="grid">
+			<div class="field">
+				<label for="resort">Choose a resort</label>
+				<select id="resort">
+					<option value="alta">Alta</option>
+					<option value="snowbird">Snowbird</option>
+					<option value="brighton">Brighton</option>
+					<option value="parkcity">Park City</option>
+					<option value="solitude">Solitude</option>
+					<option value="sundance">Sundance</option>
+				</select>
+			</div>
+			<div class="field">
+				<label for="people">Number of people</label>
+				<input id="people" type="number" min="1" value="4">
+			</div>
+			<div class="field">
+				<label for="days">Number of ski days</label>
+				<input id="days" type="number" min="1" value="1">
+			</div>
+			<div class="field">
+				<label for="tripType">Trip type</label>
+				<select id="tripType">
+					<option value="day">Day trip</option>
+					<option value="overnight">Overnight trip</option>
+				</select>
+			</div>
+			<div class="field" id="nightsField" hidden>
+				<label for="nights">Number of lodging nights</label>
+				<input id="nights" type="number" min="1" value="1">
+			</div>
+			<div class="field">
+				<label for="budget">Group budget ($)</label>
+				<input id="budget" type="number" min="0" value="1000">
+			</div>
+		</div>
+	</section>
+
+	<section class="panel">
+		<h2>Estimated Costs</h2>
+		<p class="small">These are sample estimates, not current resort prices. You can change every amount.</p>
+		<div class="grid">
+			<div class="field">
+				<label for="lift">Lift ticket per person / day ($)</label>
+				<input id="lift" type="number" min="0" value="160">
+			</div>
+			<div class="field">
+				<label for="rental">Rental per person / day ($)</label>
+				<input id="rental" type="number" min="0" value="45">
+			</div>
+			<div class="field">
+				<label for="food">Food per person / day ($)</label>
+				<input id="food" type="number" min="0" value="35">
+			</div>
+			<div class="field">
+				<label for="lodging">Lodging per group / night ($)</label>
+				<input id="lodging" type="number" min="0" value="250">
+			</div>
+			<div class="field">
+				<label for="transport">Transportation for group ($)</label>
+				<input id="transport" type="number" min="0" value="60">
+			</div>
+			<div class="field">
+				<label for="other">Other group expenses ($)</label>
+				<input id="other" type="number" min="0" value="0">
+			</div>
+		</div>
+		<button id="reset" type="button">Reset Estimates</button>
+	</section>
+
+	<section class="panel results">
+		<h2>Your Estimated Trip Total</h2>
+		<div class="total" id="total">$0</div>
+		<p id="perPerson">Per person: $0</p>
+		<p id="budgetStatus"></p>
+		<p class="small">Your estimates update automatically when you change an amount.</p>
+	</section>
+</main>
+
+<script>
+const defaults = {
+	alta: [160,45],
+	snowbird: [165,45],
+	brighton: [115,40],
+	parkcity: [175,50],
+	solitude: [145,45],
+	sundance: [120,40]
+};
+
+const ids = ["people","days","nights","budget","lift","rental","food","lodging","transport","other"];
+const el = id => document.getElementById(id);
+const number = id => Math.max(0, Number(el(id).value) || 0);
+const money = value => value.toLocaleString("en-US", {
+	style:"currency", currency:"USD", maximumFractionDigits:0
+});
+
+function calculate() {
+	const people = Math.max(1, number("people"));
+	const days = Math.max(1, number("days"));
+	const nights = Math.max(0, number("nights"));
+	const overnight = el("tripType").value === "overnight";
+
+	el("nightsField").hidden = !overnight;
+
+	const lift = number("lift") * people * days;
+	const rentals = number("rental") * people * days;
+	const food = number("food") * people * days;
+	const lodging = overnight ? number("lodging") * nights : 0;
+	const transport = number("transport");
+	const other = number("other");
+
+	const total = lift + rentals + food + lodging + transport + other;
+	const perPerson = total / people;
+	const budget = number("budget");
+
+	el("total").textContent = money(total);
+	el("perPerson").textContent = "Per person: " + money(perPerson);
+
+	if (budget === 0) {
+		el("budgetStatus").textContent = "Enter a budget to see how your trip compares.";
+	} else if (total <= budget) {
+		el("budgetStatus").textContent = "You are " + money(budget-total) + " under budget.";
+	} else {
+		el("budgetStatus").textContent = "You are " + money(total-budget) + " over budget.";
+	}
+}
+
+el("resort").addEventListener("change", () => {
+	const [lift,rental] = defaults[el("resort").value];
+	el("lift").value = lift;
+	el("rental").value = rental;
+	calculate();
+});
+
+ids.forEach(id => el(id).addEventListener("input", calculate));
+el("tripType").addEventListener("change", calculate);
+
+el("reset").addEventListener("click", () => {
+	el("resort").value = "alta";
+	el("people").value = 4;
+	el("days").value = 1;
+	el("nights").value = 1;
+	el("budget").value = 1000;
+	el("lift").value = 160;
+	el("rental").value = 45;
+	el("food").value = 35;
+	el("lodging").value = 250;
+	el("transport").value = 60;
+	el("other").value = 0;
+	el("tripType").value = "day";
+	calculate();
+});
+
+calculate();
+</script>
+</body>
+</html>

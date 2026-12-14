@@ -1,0 +1,118 @@
+:root {
+  --night: #101d30;
+  --blue: #1b3048;
+  --ice: #a9ddf5;
+  --white: #fff;
+  --soft: #d5e0ec;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--white);
+  background: var(--night);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.mountain-nav {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  width: 100%;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(16,29,48,.75);
+}
+
+.mountain-nav div { display: flex; gap: 22px; }
+.mountain-nav a:hover { color: var(--ice); }
+.mountain-logo { font-weight: 800; letter-spacing: 2px; }
+
+.mountain-hero {
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(5,15,28,.8), rgba(5,15,28,.12)),
+    url("https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=2000&q=90") center/cover;
+}
+
+.hero-overlay { max-width: 750px; padding: 120px 8% 70px; }
+.hero-overlay h1 { font-size: clamp(4rem, 10vw, 8rem); line-height: .95; margin: 15px 0; }
+.hero-overlay p { color: var(--soft); max-width: 560px; }
+
+.mountain-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 23px;
+  color: var(--night);
+  background: var(--ice);
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+.mountain-section { padding: 85px 8%; }
+.eyebrow { color: var(--ice); font-size: .78rem; letter-spacing: 3px; font-weight: 800; }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+.intro { background: #172a40; }
+.intro p:not(.eyebrow) { max-width: 800px; color: var(--soft); }
+.intro img { width: 100%; max-height: 430px; object-fit: cover; margin-top: 25px; border-radius: 8px; }
+
+.resort-section { background: var(--night); }
+.resort-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.resort-card { padding: 25px; background: var(--blue); border: 1px solid #344d67; border-radius: 7px; }
+.resort-card h3 { color: var(--ice); font-size: 1.5rem; }
+.resort-card p { color: var(--soft); }
+.resort-card a { color: var(--ice); font-weight: 700; }
+
+.experience {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background: #1b3048;
+}
+.experience p:not(.eyebrow) { color: var(--soft); }
+.experience img { width: 100%; border-radius: 8px; }
+
+.tips { background: #14253a; }
+.tips ol, .tips ul { padding-left: 25px; }
+.tips li { margin: 9px 0; color: var(--soft); }
+
+.data-section { background: #1b3048; }
+.tableau-frame { height: 650px; }
+.tableau-frame iframe { width: 100%; height: 100%; border: 0; background: white; }
+
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; }
+
+.planner-cta { padding: 90px 8%; text-align: center; background: #223e59; }
+.planner-cta p:not(.eyebrow) { color: var(--soft); }
+
+.mountain-footer {
+  padding: 35px 8%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  background: #091522;
+}
+.mountain-footer a:hover { color: var(--ice); }
+.mountain-footer p { width: 100%; text-align: center; color: #aab9c8; }
+
+@media (max-width: 760px) {
+  .mountain-nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .mountain-nav div { flex-wrap: wrap; gap: 12px; font-size: .85rem; }
+  .mountain-hero { min-height: 650px; }
+  .resort-grid, .experience { grid-template-columns: 1fr; }
+  .mountain-section { padding: 65px 6%; }
+  .tableau-frame { height: 500px; }
+}
